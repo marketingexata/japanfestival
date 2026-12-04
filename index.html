@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klaim SIM JP SMART SIM - IJFF Odaiba 2026</title>
+<style>
+:root{--pink:#f0156e;--acc:#f0156e;--crimson:#d4005a;--ink:#24112f;--mute:#7b6687;--line:#f3d6e5;--soft:#fff0f6;--soft2:#ffe0ee;--ok:#1f9d63;--ok-bg:#e3f6ec;--warn:#8a3d00;--warn-bg:#fff3e0;--err:#d92d20;--bar2:#ff9f1c;--navy:#1a1033;--gold:#ffe600;--grad:linear-gradient(135deg,#ff2d86,#d4005a)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;color:var(--ink);font:15px/1.55 "Plus Jakarta Sans","Avenir Next","Segoe UI",system-ui,sans-serif;background:#c2005a;padding:16px 14px 48px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(48px,env(safe-area-inset-bottom))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,#ff1d7c 0%,#ff4f9a 48%,#c2005a 100%)}
+main{max-width:480px;margin:0 auto}
+h1{font-size:1.35rem;line-height:1.25;margin:8px 0 4px}
+h2{font-size:1.05rem;margin:0 0 10px}
+.sub{color:var(--mute);margin:0}
+.card{background:#fff;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px rgba(80,0,40,.18)}
+.head{display:flex;align-items:center;gap:14px}
+.head .brandlogo{height:56px;width:auto;max-width:96px;object-fit:contain;flex:none}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border-radius:99px;padding:4px 12px;font-size:.82rem;font-weight:700}
+.pill b{color:var(--gold)}
+.banner{border-radius:18px;padding:12px 16px;margin-bottom:14px;background:var(--navy);color:#fff;font-weight:600}
+.banner strong{display:block;color:var(--gold)}
+.banner.paid{background:var(--warn-bg);color:var(--warn);border-left:5px solid var(--bar2)}
+.banner.paid strong{color:var(--warn)}
+label{display:block;font-weight:700;margin:14px 0 4px}
+label:first-child{margin-top:0}
+input[type=text],input[type=tel],select{width:100%;padding:12px 14px;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px}
+input:focus,select:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 4px rgba(240,21,110,.16)}
+input[readonly]{background:var(--soft);font-weight:800;letter-spacing:.06em}
+.hint{font-size:.86rem;color:var(--mute);margin:4px 0 0;font-weight:500}
+.hint.bad{color:var(--err);font-weight:700}
+.hint.good{color:var(--ok);font-weight:700}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-top:16px}
+.check input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:var(--pink)}
+button{width:100%;margin-top:16px;padding:13px 18px;font:inherit;font-weight:800;color:#fff;background:var(--grad);border:0;border-radius:14px;cursor:pointer;box-shadow:0 8px 18px rgba(212,0,90,.25)}
+button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+button[disabled]{opacity:.6;cursor:wait}
+.err{color:var(--err);margin:12px 0 0;font-weight:700}
+#loadErr{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(80,0,40,.18)}
+#err{background:#ffe9e7;border-radius:14px;padding:10px 14px}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.ticket{background:#fff;border:3px dashed var(--pink);border-radius:24px;padding:24px 20px;text-align:center;box-shadow:0 10px 30px rgba(80,0,40,.18)}
+.ticket .id{font-size:2.1rem;font-weight:800;letter-spacing:.14em;margin:8px 0;color:var(--crimson)}
+.ticket ul{text-align:left;margin:14px 0 0;padding-left:20px}
+.ticket li{margin-bottom:4px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.ticket{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.97);opacity:0}}}
+</style>
+<meta name="theme-color" content="#ff1d7c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="https://marketingexata.github.io/afiliatorjp/logojps.png">
+<style id="jpl-css">
+.brand-logo{height:40px;width:auto;max-width:132px;object-fit:contain;flex:none;border-radius:10px}
+.login-logo{display:block;height:54px;max-width:200px;object-fit:contain;margin:0 auto 14px}
+.top-logo{height:34px;width:auto;max-width:96px;object-fit:contain;background:#fff;padding:3px 6px;border-radius:10px;flex:none}
+@media(min-width:900px){.top-logo{display:none}}
+:root{--jpl2:#ff9f1c}
+.jpl{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(26,16,51,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .18s}
+.jpl.on{opacity:1;visibility:visible}
+.jpl-box{width:min(290px,100%);background:var(--card,#fff);color:var(--ink,#24112f);border-radius:26px;padding:28px 22px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.38)}
+.jpl-ring{position:relative;width:136px;height:136px;margin:0 auto 16px}
+.jpl-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.jpl-ring .tr{fill:none;stroke:var(--line,#f3d6e5);stroke-width:9}
+.jpl-ring .pg{fill:none;stroke:url(#jplg);stroke-width:9;stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset .25s ease}
+.jpl-spin{position:absolute;inset:-7px;border-radius:50%;border:3px solid transparent;border-top-color:var(--acc,#f0156e);border-right-color:var(--jpl2,#ff9f1c);opacity:.6;animation:jpls 1.1s linear infinite}
+.jpl-logo{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;object-fit:contain}
+.jpl-pct{font-size:2rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.jpl-lb{font-weight:700;margin-top:4px}
+.jpl-sub{font-size:.84rem;color:var(--mute,#7b6687);min-height:1.3em;margin-top:2px}
+@keyframes jpls{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.jpl-spin{animation:none;opacity:0}.jpl,.jpl-ring .pg{transition:none}}
+</style>
+<script>
+var JP_LOGO='https://marketingexata.github.io/afiliatorjp/logojps.png',JP_LOGO_ALT='http://marketingexata.github.io/afiliatorjp/logojps.png';
+function jpLogoErr(i){if(!i.dataset.f){i.dataset.f='1';i.src=JP_LOGO_ALT;}else{i.style.visibility='hidden';}}
+var JPL=(function(){
+  var C=326.73,tasks=[],el=null,pgEl,pctEl,lbEl,subEl,tick=null,showT=null,shownAt=0,hideT=null;
+  var SUB={up:'Mengunggah data',wait:'Memproses di server',dl:'Mengunduh hasil'};
+  function isOn(){return !!el&&el.classList.contains('on');}
+  function build(){
+    if(el)return;
+    el=document.createElement('div');el.className='jpl';el.setAttribute('role','status');el.setAttribute('aria-live','polite');
+    el.innerHTML='<div class="jpl-box"><div class="jpl-ring"><i class="jpl-spin"></i>'+
+      '<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="jplg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--acc,#f0156e)"/><stop offset="1" style="stop-color:var(--jpl2,#ff9f1c)"/></linearGradient></defs>'+
+      '<circle class="tr" cx="60" cy="60" r="52"/><circle class="pg" cx="60" cy="60" r="52"/></svg>'+
+      '<img class="jpl-logo" alt="" src="'+JP_LOGO+'" onerror="jpLogoErr(this)"></div>'+
+      '<div class="jpl-pct">0%</div><div class="jpl-lb">Memuat</div><div class="jpl-sub"></div></div>';
+    document.body.appendChild(el);
+    pgEl=el.querySelector('.pg');pctEl=el.querySelector('.jpl-pct');lbEl=el.querySelector('.jpl-lb');subEl=el.querySelector('.jpl-sub');
+  }
+  function paint(){
+    if(!isOn())return;
+    var sum=0;tasks.forEach(function(t){sum+=t.p;});
+    var pct=tasks.length?Math.min(100,Math.round(sum/tasks.length)):100,last=tasks[tasks.length-1];
+    pctEl.textContent=pct+'%';pgEl.style.strokeDashoffset=(C*(1-pct/100)).toFixed(1);
+    if(last){lbEl.textContent=last.label;subEl.textContent=last.sub||SUB[last.phase]||'';}
+  }
+  function show(){build();clearTimeout(hideT);el.classList.add('on');shownAt=Date.now();paint();}
+  function hide(){
+    if(!el)return;
+    var w=Math.max(0,350-(Date.now()-shownAt));
+    hideT=setTimeout(function(){if(!tasks.length)el.classList.remove('on');},w);
+  }
+  function step(){
+    for(var i=tasks.length-1;i>=0;i--){
+      var t=tasks[i],cap;
+      if(t.done){t.p=Math.min(100,t.p+Math.max(5,(100-t.p)*.4));if(t.p>=100)tasks.splice(i,1);continue;}
+      cap=t.phase==='up'?8+52*t.up:(t.phase==='wait'?90:90+9*t.dl);
+      if(t.p<cap)t.p=Math.min(cap,t.p+Math.max(.15,(cap-t.p)*.09));
+    }
+    paint();
+    if(!tasks.length){clearInterval(tick);tick=null;hide();}
+  }
+  function start(label,sub,phase){
+    var t={label:label||'Memuat',sub:sub||'',phase:phase||'wait',up:0,dl:0,p:0,done:false};
+    tasks.push(t);
+    if(!tick)tick=setInterval(step,60);
+    if(!isOn()&&!showT)showT=setTimeout(function(){showT=null;if(tasks.length)show();},150);
+    return {
+      set:function(ph,f){t.phase=ph;if(ph==='up')t.up=f||0;if(ph==='dl')t.dl=f||0;},
+      end:function(){
+        if(!isOn()){
+          var i=tasks.indexOf(t);if(i>=0)tasks.splice(i,1);
+          if(!tasks.length){clearTimeout(showT);showT=null;if(tick){clearInterval(tick);tick=null;}}
+          return;
+        }
+        t.done=true;
+      }
+    };
+  }
+  function xhr(url,opt,label){
+    opt=opt||{};
+    return new Promise(function(resolve,reject){
+      var post=!!opt.body,t=label===false?null:start(label||(post?'Mengirim data':'Memuat data'),post?'Mengirim data dan memproses di server':'Memuat dari server','wait');
+      var x=new XMLHttpRequest(),fin=false;
+      function done(){if(t&&!fin)t.end();fin=true;}
+      x.open(opt.method||(post?'POST':'GET'),url,true);
+      if(post)x.setRequestHeader('Content-Type','text/plain;charset=utf-8');
+      x.timeout=120000;
+      if(t){
+        /* JANGAN pasang x.upload.* : listener upload memaksa preflight CORS yang ditolak Apps Script */
+        x.onprogress=function(e){t.set('dl',e.lengthComputable&&e.total?e.loaded/e.total:.5);};
+      }
+      x.onload=function(){
+        done();
+        var j;try{j=JSON.parse(x.responseText);}catch(e){return reject(new Error('Respons server tidak valid. Coba lagi.'));}
+        if(x.status>=400)return reject(new Error('Server bermasalah ('+x.status+').'));
+        resolve(j);
+      };
+      x.onerror=x.ontimeout=x.onabort=function(){done();reject(new Error('Koneksi bermasalah. Periksa internet lalu coba lagi.'));};
+      x.send(post?opt.body:null);
+    });
+  }
+  function work(label,sub,fn){
+    var t=start(label,sub,'wait');
+    return Promise.resolve().then(fn).then(function(v){t.end();return v;},function(e){t.end();throw e;});
+  }
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  return {start:start,xhr:xhr,work:work,sleep:sleep};
+})();
+</script>
+<style>.sosrow{display:grid;grid-template-columns:140px 1fr;gap:8px}@media(max-width:360px){.sosrow{grid-template-columns:1fr}}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+.qrwrap{margin:14px auto 0;max-width:300px}
+.qrwrap img{display:block;width:100%;height:auto;border-radius:16px;border:2px solid var(--line)}
+.btnlink{display:block;margin-top:12px;padding:13px 18px;border-radius:14px;background:var(--grad);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 8px 18px rgba(212,0,90,.25)}
+.btnlink:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+</style>
+<style>
+.cb{position:relative}
+.cl{position:absolute;z-index:20;left:0;right:0;margin:4px 0 0;padding:6px;list-style:none;background:#fff;border:2px solid var(--line);border-radius:14px;box-shadow:0 12px 28px rgba(80,0,40,.2);max-height:300px;overflow:auto}
+.cl li{padding:9px 10px;border-radius:10px;cursor:pointer}
+.cl li b{display:block;font-size:.92rem;line-height:1.3}
+.cl li small{color:var(--mute)}
+.cl li:hover{background:var(--soft)}
+.cl li[data-o]{border-top:1px dashed var(--line);margin-top:4px}
+</style>
+</head>
+<body>
+<main>
+  <header class="card head">
+    <img class="brandlogo" src="https://marketingexata.github.io/afiliatorjp/logojps.png" alt="JP SMART SIM" onerror="jpLogoErr(this)">
+    <div>
+      <span class="pill"><b>JP SMART SIM</b> IJFF 2026</span>
+      <h1>Klaim SIM JP SMART SIM</h1>
+      <p class="sub">Indonesia Japan Friendship Festival 2026, Odaiba</p>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+  <div id="loadErr" class="err" hidden></div>
+
+  <form id="form" class="card" novalidate hidden>
+    <label for="nama">Nama lengkap</label>
+    <input id="nama" type="text" autocomplete="name" maxlength="80">
+
+    <label for="wa">Nomor WhatsApp</label>
+    <input id="wa" type="tel" inputmode="numeric" autocomplete="tel" placeholder="819012345678">
+    <p class="hint">Pakai kode negara, tanpa 0 di depan. Contoh: 819012345678 atau 628123456789.</p>
+
+    <label for="pref">Tinggal di</label>
+    <select id="pref">
+      <option value="">Pilih wilayah</option>
+      <option>Tokyo</option><option>Chiba</option><option>Saitama</option><option>Kanagawa</option>
+      <option>Ibaraki</option><option>Tochigi</option><option>Gunma</option><option>Lainnya (di luar Kanto)</option>
+    </select>
+
+    <label for="sosPlat">Akun sosial media <span class="hint" style="display:inline">(opsional)</span></label>
+    <div class="sosrow">
+      <select id="sosPlat" aria-label="Platform sosial media"><option>Instagram</option><option>TikTok</option></select>
+      <input id="sosAkun" type="text" maxlength="60" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@username" aria-label="Username sosial media">
+    </div>
+    <p class="hint">Tulis username saja, tanpa spasi. Contoh: @namakamu</p>
+
+    <label for="lpkQ">LPK / sekolah asal</label>
+    <div class="cb">
+      <input id="lpkQ" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ketik nama LPK, kota, atau provinsi" role="combobox" aria-expanded="false" aria-controls="lpkList">
+      <ul id="lpkList" class="cl" role="listbox" hidden></ul>
+    </div>
+    <input id="lpkOther" type="text" maxlength="80" placeholder="Tulis nama LPK kamu (boleh dikosongkan)" style="margin-top:8px" hidden>
+    <p id="lpkHint" class="hint">Ketik untuk mencari, lalu pilih dari daftar. Kalau tidak ada, pilih "Lainnya".</p>
+
+    <div class="hp" aria-hidden="true"><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+    <label class="check"><input id="setuju" type="checkbox">
+      <span>Saya setuju data saya dipakai untuk menyiapkan kartu SIM dan memverifikasi pengambilan, serta dihubungi lewat WhatsApp.</span></label>
+
+    <p id="err" class="err" role="alert" hidden></p>
+    <button id="btn" type="submit">Kirim pendaftaran</button>
+  </form>
+
+  <section id="done" class="ticket" hidden></section>
+</main>
+
+<script>
+// ===== GANTI dengan URL Web App Apps Script (berakhiran /exec) =====
+const API_URL = 'https://script.google.com/macros/s/AKfycbyWX9iC38xmuqkEWoa1aphjgLNKxukD1CibmwUh1a7cTQHcEKKP_1Dgg8LCzDzqbRmKmQ/exec';
+// ===================================================================
+
+const $ = id => document.getElementById(id);
+let CFG = null;
+
+function esc(s){ const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function api(params, body, label) {
+  const url = API_URL + (params ? '?' + new URLSearchParams(params) : '');
+  return body
+    ? JPL.xhr(API_URL, { method: 'POST', body: JSON.stringify(body) }, label || 'Mengirim pendaftaran')
+    : JPL.xhr(url, {}, label);
+}
+
+const DIR = [["LPK WORLD TRAINING CENTER","Karangasem","Bali"],["LPK AKSELA","Kota Denpasar","Bali"],["LPK DARMA","Kota Denpasar","Bali"],["LPK LPJ BALI","Kota Denpasar","Bali"],["LPK JEMBATAN KARYA JEPANG","Kota Tangerang","Banten"],["LPK WAHANA DANAU INDAH","Kota Tangerang","Banten"],["LPK AKIRA NIHONGO ACADEMY","Kota Tangerang Selatan","Banten"],["LPK RAJASA INTAMA","Kota Tangerang Selatan","Banten"],["LPK YAYASAN YADEFFA BINA CENDIKIA","Kota Tangerang Selatan","Banten"],["LPK Hikari Jogja Mandiri","Bantul","DI Yogyakarta"],["LPK AIBOU INDONESIA","Kulon Progo","DI Yogyakarta"],["LPK HIGLOB","Kota Yogyakarta","DI Yogyakarta"],["LPK TORISE INDONESIA GLOBAL","Kota Jakarta Barat","DKI Jakarta"],["PT IMPIAN PROFESI INTERNASIONAL","Kota Jakarta Barat","DKI Jakarta"],["LPK MUGEN (Multi Generasi Indonesia)","Kota Jakarta Selatan","DKI Jakarta"],["PT. Jakaruta Global Group","Kota Jakarta Timur","DKI Jakarta"],["LPK HIKARI SENSEIKU INDONESIA","Bandung","Jawa Barat"],["Yayasan Bina Generasi Bangsa (BGB FOUNDATION)","Bandung","Jawa Barat"],["LPK Trimitra Matahari Mandiri","Bekasi","Jawa Barat"],["LPK ORION HARMONI MANDALA","Bandung","Jawa Barat"],["LPK SEKAI MUSTIKA","Bandung","Jawa Barat"],["LPK CANDRA PUTRA LESTARI","Bekasi","Jawa Barat"],["LPK PT ANUGERAH JAPAN INDONESIA","Bekasi","Jawa Barat"],["PT. BIMA YOSHINDO HUTAMA","Bekasi","Jawa Barat"],["LPK JANTRAS CIAMIS","Ciamis","Jawa Barat"],["LPK AMANAT NEGERI SAKURA","Cianjur","Jawa Barat"],["Lpk Kochi Makmur Indonesia","Cianjur","Jawa Barat"],["LPK Mizuno Semangat Bangsa","Cianjur","Jawa Barat"],["Matahari Nusantara Sentosa","Cianjur","Jawa Barat"],["LPK TOEI TEKNOLOGI INDONESIA","Karawang","Jawa Barat"],["LPK DUA SOBAT","Majalengka","Jawa Barat"],["LPK Nakayoshi Gakuin Center","Majalengka","Jawa Barat"],["Rikai Dougaku Senta Indonesia","Purwakarta","Jawa Barat"],["LPK RSP TRAINING CENTER","Sukabumi","Jawa Barat"],["Yamasaki Training Indonesia","Sukabumi","Jawa Barat"],["LPK JAPAN SUNDA KEREN","Sumedang","Jawa Barat"],["LPK ASTA KARYA","Kota Bandung","Jawa Barat"],["LPK MULIA MANDIRI INDONESIA","Kota Bandung","Jawa Barat"],["LPK Rank-A INDONESIA","Kota Bandung","Jawa Barat"],["LPK YAYASAN SUNDAGAIYA","Kota Bandung","Jawa Barat"],["LPK Chakra Dian Utama","Kota Bekasi","Jawa Barat"],["LPK Hadetama (LPK Hadetama Loba Hartana)","Kota Bekasi","Jawa Barat"],["LPK Maher Corp","Kota Bekasi","Jawa Barat"],["LPK SEKAI HIKARI INDONESIA","Kota Bekasi","Jawa Barat"],["LPK TENSEI AKADEMI INDONESIA","Kota Bogor","Jawa Barat"],["LPK AICHI TRAINING CENTER","Kota Depok","Jawa Barat"],["HIKARI INTERNASIONAL INDONESIA","Kota Sukabumi","Jawa Barat"],["LPK EDA KAZOKU","Kota Sukabumi","Jawa Barat"],["LPK SHIRO KUMA INDONESIA","Kota Tasikmalaya","Jawa Barat"],["LPK JAPAN MANDIRI INDONESIA","Boyolali","Jawa Tengah"],["LPK MOMIJI","Boyolali","Jawa Tengah"],["LPK HIRO","Karanganyar","Jawa Tengah"],["LPK SINAR INDONESIA","Karanganyar","Jawa Tengah"],["LPK JINZIYA KLATEN INDONESIA","Klaten","Jawa Tengah"],["LPK AYAKA JOSSEI CENTER","Magelang","Jawa Tengah"],["LPKS LENTERA MAGELANG","Magelang","Jawa Tengah"],["LPK YASUI ABADI","Purbalingga","Jawa Tengah"],["LPK ARCADIA","Purworejo","Jawa Tengah"],["LPK HIKARI PUTRA MANDIRI","Rembang","Jawa Tengah"],["LPK AKARI HARAPAN SRAGEN","Sragen","Jawa Tengah"],["LPK BHUMI IKA NUSWANTARA","Kota Semarang","Jawa Tengah"],["LPK Shiawase Lestari Indonesia","Kota Semarang","Jawa Tengah"],["LPK KANSHA INDONESIA CENTER","Magelang","Jawa Tengah"],["LPK SANTI NIHON GAKKOU","Banyuwangi","Jawa Timur"],["LPK Kanzo Indonesia","Jember","Jawa Timur"],["LPK PT Sinar Makmur Jaya","Pasuruan","Jawa Timur"],["LPKS Putra Duta Pembangunan","Pasuruan","Jawa Timur"],["LPK PUSAKA MULIA INSANI","Sidoarjo","Jawa Timur"],["LPK Rekadaya Karsa Utama","Sidoarjo","Jawa Timur"],["LPK INDONESIA JAPAN DEVELOPMENT WORK OF SKILL","Kota Malang","Jawa Timur"],["LPK ASIA KYOEI CENTER","Kota Surabaya","Jawa Timur"],["LPK PRIMA DUTA SEJATI","Pasuruan","Jawa Timur"],["LPK KAWAMATA 29 INDONESIA","Kota Metro","Lampung"],["LPKS BALI TOSHA LOMBOK KOCHI","Lombok Barat","Nusa Tenggara Barat"],["LPK AKTIF MUDA KOOPERATIF","Lombok Timur","Nusa Tenggara Barat"],["JISCO INTERNATIONAL SCHOOL","Kota Mataram","Nusa Tenggara Barat"],["LPK DORYOUKU ( SO )","Kota Mataram","Nusa Tenggara Barat"],["LPK KIZUNA WAWONII INDONESIA","Kota Kendari","Sulawesi Tenggara"],["HAGUKUMI GAKUIN PADANG","Kota Padang","Sumatera Barat"],["MOMIJI PADANG GAKUIN","Kota Padang","Sumatera Barat"],["LPK ERU PUTRA INDONESIA","Batu Bara","Sumatera Utara"],["LPK JAPAN INDO PERKASA","Langkat","Sumatera Utara"],["LPK TAMASHII","Kota Binjai","Sumatera Utara"],["LPK MINORI MEDAN","Kota Medan","Sumatera Utara"],["LPK HOSHI GAKUEN BALI","Badung","Bali"],["LPK Karunia Dewata","Badung","Bali"],["LPK TOTAL BALI SEJAHTERA","Badung","Bali"],["YAYASAN ASIAN CULTURE AND TECHNOLOGY INDONESIA","Badung","Bali"],["LPK BALI GLOBAL ACADEMY","Bangli","Bali"],["LPK Bintang Cemerlang Bali","Bangli","Bali"],["LPK FUJI VIDYA LOKA","Bangli","Bali"],["LPK Fullkinds Bali","Bangli","Bali"],["LPK HIKARI BALI","Bangli","Bali"],["LPK HISHOU UNIVERSAL STYLE","Bangli","Bali"],["LPK MITRA DUTA BALI","Bangli","Bali"],["LPK SRI JAYA DWIPHA","Bangli","Bali"],["LPK TSUNAGU BALI INTERNATIONAL","Bangli","Bali"],["YAYASAN DWIPAHARA BALI","Bangli","Bali"],["Disnaker Kabupaten Buleleng","Buleleng","Bali"],["LPKS HOTEL & CRUISE INTERNATIONAL","Buleleng","Bali"],["LPK Difi Utama","Gianyar","Bali"],["LPK KOCHIRA BALI INDONESIA","Gianyar","Bali"],["LPK LINK","Gianyar","Bali"],["LPK MENTARI ASA BALI","Gianyar","Bali"],["LPK MUSUBU","Gianyar","Bali"],["YAYASAN DWIPAYANA CIPTA KARYA","Gianyar","Bali"],["LINTAS NEGERI","Jembrana","Bali"],["LPK BISTRA KENSHU SENTA","Jembrana","Bali"],["LPK CAHAYA DUTA BALI","Jembrana","Bali"],["LPK Higa Nusantara Jaya","Jembrana","Bali"],["LPK PT JAPAN INDONESIA ASAORI","Jembrana","Bali"],["LPK BALI SORA RAHAYU (BSR)","Karangasem","Bali"],["LPK ASKA BALI","Klungkung","Bali"],["LPK DUTA SAHAYA","Tabanan","Bali"],["LPK DIPTA WIDYA SARASWATI","Kota Denpasar","Bali"],["LPK FUJI ACADEMY BALI","Kota Denpasar","Bali"],["LPK GANESHA KARYA ABADI","Kota Denpasar","Bali"],["LPK HIBIKI ACADEMY","Kota Denpasar","Bali"],["LPK IGATE WORLD INDONESIA","Kota Denpasar","Bali"],["LPK KIRANA INDONESIA","Kota Denpasar","Bali"],["LPK Sakura Artha Bhuwana","Kota Denpasar","Bali"],["LPK Salunglung Sabayantaka","Kota Denpasar","Bali"],["LPK SINAR TERANG BERSATU","Kota Denpasar","Bali"],["LPK SO PT MITRA BAHARI INDONESIA","Kota Denpasar","Bali"],["AIRA NARSA JAPANESIA","Tangerang","Banten"],["LPK AIKO INDONESIA","Tangerang","Banten"],["LPK KIZUNA INDONESIA NIPPON","Tangerang","Banten"],["LPK KYUSHU MANPOWER INDONESIA","Tangerang","Banten"],["LPK LPPR","Tangerang","Banten"],["LPK Mogi Asia Prima","Tangerang","Banten"],["LPK PRO-DIGI","Tangerang","Banten"],["LPK NIPPON GATE INDONESIA","Kota Serang","Banten"],["SEIKOUNO MICHI INDONESIA","Kota Serang","Banten"],["ASIA BUDAYA CENTER","Kota Tangerang","Banten"],["JINZAI SERVIS INDONESIA","Kota Tangerang","Banten"],["LPK BAMBU JAYA INDONESIA JEPANG","Kota Tangerang","Banten"],["LPK MATAHARI BULAN JEPANG INDONESIA","Kota Tangerang","Banten"],["LPK Rejeki Langgeng Makmur","Kota Tangerang","Banten"],["LPK SEMESTA INDAH INDONESIA","Kota Tangerang","Banten"],["LPK YONASINDO INTRA PRATAMA","Kota Tangerang","Banten"],["LPK Delta Abadi International","Kota Tangerang Selatan","Banten"],["LPK Global Ichsan Mandiri","Kota Tangerang Selatan","Banten"],["LPK KARYA SEJAHTERA BERSAMA","Kota Tangerang Selatan","Banten"],["LPK KOKORONO SIJI","Kota Tangerang Selatan","Banten"],["LPK KOKUSAI JINZAI SUPPORT","Kota Tangerang Selatan","Banten"],["LPK KUNAKARA GLOBAL ENERGI","Kota Tangerang Selatan","Banten"],["LPK Yayasan Semarak Pendidikan Indonesia","Kota Tangerang Selatan","Banten"],["Lpk asia your Pratama","Tangerang","Banten"],["LPK KIRIN JAPAN INDONESIA","Tangerang","Banten"],["TAIYOUKO GAKUIN CENTER","Kepahiang","Bengkulu"],["LPK MEGUMI","Bantul","DI Yogyakarta"],["LPK Uchumaru","Bantul","DI Yogyakarta"],["LPK KENJANI AMERTA INDONESIA","Kulon Progo","DI Yogyakarta"],["Disnakertrans DIY","Sleman","DI Yogyakarta"],["Keiga Anindha Indonesia","Sleman","DI Yogyakarta"],["LPK CHIKARA INDONESIA TANGGUH","Sleman","DI Yogyakarta"],["LPK IROHA","Sleman","DI Yogyakarta"],["LPK MINNANO MIRAI ACADEMY","Sleman","DI Yogyakarta"],["LPK FURINKAZAN","Kota Yogyakarta","DI Yogyakarta"],["LPK GLOBALINDO YOGYAKARTA","Kota Yogyakarta","DI Yogyakarta"],["LPK HOTARU","Kota Yogyakarta","DI Yogyakarta"],["LPK JAPAN INTERSTUDY CENTER INDONESIA","Kota Yogyakarta","DI Yogyakarta"],["LPK JOGJA KENSHU SENTA","Kota Yogyakarta","DI Yogyakarta"],["LPK KISEKI MANDIRI","Kota Yogyakarta","DI Yogyakarta"],["LPK MAU YAKIN BISA","Kota Yogyakarta","DI Yogyakarta"],["LPK PUSPA SETYA ABADI","Kota Yogyakarta","DI Yogyakarta"],["LPK WAKAWASHI MANDIRI INDONESIA","Kota Yogyakarta","DI Yogyakarta"],["LPK YOGA MUSTIKA PERSADA","Kota Yogyakarta","DI Yogyakarta"],["LPK. PACIFIC MARINE SCHOOL","Kota Yogyakarta","DI Yogyakarta"],["LPK Cakrawala Indonesia Sejahtera","Kota Jakarta Barat","DKI Jakarta"],["LPK FUJISAN INDONESIA","Kota Jakarta Barat","DKI Jakarta"],["LPK KACHI KOKORO","Kota Jakarta Barat","DKI Jakarta"],["Nawasena","Kota Jakarta Barat","DKI Jakarta"],["BLP3 - SDM YOKATTA","Kota Jakarta Pusat","DKI Jakarta"],["LPK GAKKOU CITRA PERSADA","Kota Jakarta Pusat","DKI Jakarta"],["LPK JINET","Kota Jakarta Pusat","DKI Jakarta"],["BUDI AGUNG BINATARA","Kota Jakarta Selatan","DKI Jakarta"],["Kementerian Ketenagakerjaan RI (Ministry of Manpower Republic of Indonesia)","Kota Jakarta Selatan","DKI Jakarta"],["LPK BANGKIT INDONESIA","Kota Jakarta Selatan","DKI Jakarta"],["LPK FLORA TALENT INDONESIA","Kota Jakarta Selatan","DKI Jakarta"],["LPK Gunamandiri","Kota Jakarta Selatan","DKI Jakarta"],["Pusat Pelatihan Pertanian","Kota Jakarta Selatan","DKI Jakarta"],["LPK AKARA WIRA YUTAKA","Kota Jakarta Timur","DKI Jakarta"],["LPK CAP","Kota Jakarta Timur","DKI Jakarta"],["LPK Entrust Lestari Indonesia","Kota Jakarta Timur","DKI Jakarta"],["LPK ORINES","Kota Jakarta Timur","DKI Jakarta"],["LPK SANTANE","Kota Jakarta Timur","DKI Jakarta"],["LPK TJOKRO BAKTI PERTIWI","Kota Jakarta Timur","DKI Jakarta"],["LPK YAYASAN MATSUSHITA GOBEL","Kota Jakarta Timur","DKI Jakarta"],["LPK SHINBASHI HUMAN RESOURCES INDONESIA","Kota Jakarta Utara","DKI Jakarta"],["Hiroki Kenshu","Gorontalo Utara","Gorontalo"],["Dinas Kelautan dan Perikanan Provinsi Jawa Barat","Bandung","Jawa Barat"],["LPK Komatsu Training Center","Bandung","Jawa Barat"],["LPK Suka Bagja Indonesia Jaya","Bandung","Jawa Barat"],["GLOBAL HARSU MANDIRI","Bekasi","Jawa Barat"],["Jaya optima tunas orientasi","Bekasi","Jawa Barat"],["LPK INTERNATIONAL PARTNERSHIP","Bekasi","Jawa Barat"],["LPK KUANTUM ABADI MITRA INDONESIA","Bekasi","Jawa Barat"],["LPK ONE PIECE INDONESIA","Bekasi","Jawa Barat"],["LPK COOP INDONESIA","Bandung","Jawa Barat"],["LPK KIYORAKA ASIA GLOBAL","Bandung","Jawa Barat"],["LPK LINGUA GLOBAL UTAMA","Bandung","Jawa Barat"],["LPK ONOU ACADEMY INDONESIA","Bandung","Jawa Barat"],["LPK YUMNAA ARSY KARA","Bandung","Jawa Barat"],["RYU NUSANTARA","Bandung","Jawa Barat"],["LPK EDUCATION JAPAN CENTER INDONESIA","Bandung Barat","Jawa Barat"],["GLOBAL PLAN MANAGEMENT","Bekasi","Jawa Barat"],["HIJAU ANYAR INDONESIA","Bekasi","Jawa Barat"],["KYOUDAI JAPANESE CORNER","Bekasi","Jawa Barat"],["LPK AKSA ARUNIKA ABIPRAYA","Bekasi","Jawa Barat"],["LPK CIKARANG ACADEMY INDONESIA","Bekasi","Jawa Barat"],["LPK FUJI BIJAK PRESTASI","Bekasi","Jawa Barat"],["LPK Hamaren","Bekasi","Jawa Barat"],["LPK HARVEST MAN INDONESIA","Bekasi","Jawa Barat"],["LPK HINATA INDONESIA","Bekasi","Jawa Barat"],["LPK HORENSO INDONESIA (SO)","Bekasi","Jawa Barat"],["LPK INDOGLOBAL DUTA MANDIRI","Bekasi","Jawa Barat"],["LPK INTERNASIONAL PERSONEL MANAJEMEN INDONESIA","Bekasi","Jawa Barat"],["LPK Jakarta Satu","Bekasi","Jawa Barat"],["LPK Jaya Indonesia Berkarya","Bekasi","Jawa Barat"],["LPK KAIDOU GAKUIN","Bekasi","Jawa Barat"],["LPK KIBOU KAFKA SEJAHTERA","Bekasi","Jawa Barat"],["LPK MASSAIHARA","Bekasi","Jawa Barat"],["LPK Minori","Bekasi","Jawa Barat"],["LPK Miraino Hashi Jaya","Bekasi","Jawa Barat"],["LPK MULYA CIPTA MANDIRI","Bekasi","Jawa Barat"],["LPK Nagomi Kaigo Gakko","Bekasi","Jawa Barat"],["LPK NOBORI SEIKO INDONESIA","Bekasi","Jawa Barat"],["LPK RAFTEL SATYA INDONESIA","Bekasi","Jawa Barat"],["LPK SEIHOU JAYA INDONESIA","Bekasi","Jawa Barat"],["LPK Seikou Global Mandiri","Bekasi","Jawa Barat"],["LPK SHINCHOKU INDONESIA","Bekasi","Jawa Barat"],["LPK TACHIBANA TRAINING CENTER","Bekasi","Jawa Barat"],["LPK YUUKI SHORAI INDONESIA","Bekasi","Jawa Barat"],["LPK. KANPEKI JAYA MAKMUR","Bekasi","Jawa Barat"],["PT. DELLA DING SHENG INDONESIA","Bekasi","Jawa Barat"],["RAFTEL SAKTI INDONESIA","Bekasi","Jawa Barat"],["Shintomo Golden Indonesia","Bekasi","Jawa Barat"],["WORLD HORENSO INDONESIA","Bekasi","Jawa Barat"],["LPK AGRO INTERNATIONAL TOURISM INSTITUT","Bogor","Jawa Barat"],["LPK BREXA Raya Indonesia","Bogor","Jawa Barat"],["LPK ELPAR GAKKOU INDONESIA","Bogor","Jawa Barat"],["LPK MAHMUDI FUKUMOTO INDONESIA","Bogor","Jawa Barat"],["LPK Nomura Indonesia","Bogor","Jawa Barat"],["LPK SAKURA BINA CITA","Bogor","Jawa Barat"],["LPK Shokason Juku Indonesia","Bogor","Jawa Barat"],["LPK TAKUMI","Bogor","Jawa Barat"],["LPK TIGA KSATRIA INDONESIA","Bogor","Jawa Barat"],["LPK YOAKE CAHAYA INDONESIA","Bogor","Jawa Barat"],["PT GARUDA SURYA MANDIRI","Bogor","Jawa Barat"],["Inovasi Delapan Nusantara","Cianjur","Jawa Barat"],["LPK ARIGATOU INDONESIA","Cianjur","Jawa Barat"],["LPK BROTHER TRAINING CENTER","Cianjur","Jawa Barat"],["LPK HUMAIRA AKIRA INSTITUTE","Cianjur","Jawa Barat"],["LPK JOJO INTERNASIONAL GROUP","Cianjur","Jawa Barat"],["LPK BINTANG PERMATA NUSA","Cirebon","Jawa Barat"],["LPK CIREMAI FUJI INDONESIA","Cirebon","Jawa Barat"],["LPK FUJI SUKSES MANDIRI NUSANTARA","Cirebon","Jawa Barat"],["LPK INOVASI CIPTA MANDIRI","Cirebon","Jawa Barat"],["LPK Kirei Jaya Mandiri Cirebon","Cirebon","Jawa Barat"],["LPK KOTOBA CENTER CIREBON","Cirebon","Jawa Barat"],["LPK MARIKANGEN MANDIRI","Cirebon","Jawa Barat"],["LPK Obos Ryoushin Indonesia","Cirebon","Jawa Barat"],["LPK WADAH PERINTIS MUDA","Cirebon","Jawa Barat"],["LPK Yasri Cirebon","Cirebon","Jawa Barat"],["LPK EIJI GLOBAL INDONESIA","Garut","Jawa Barat"],["LPK JAPAN INTERNASIONAL INDONESIA","Garut","Jawa Barat"],["LPK SO BITODE WIRA INDONESIA","Garut","Jawa Barat"],["LPK HARAPAN INDAH","Indramayu","Jawa Barat"],["LPK IMPIAN SEMESTA RAYA","Indramayu","Jawa Barat"],["LPK INDONESIA DOURYU INDRAMAYU","Indramayu","Jawa Barat"],["LPK OSIN","Indramayu","Jawa Barat"],["LPK PT Kibi Momotaro Indonesia","Indramayu","Jawa Barat"],["LPK TOMO GRAHA KIRANA","Indramayu","Jawa Barat"],["Lpk Yayasan Putra Harapan Bangsa","Indramayu","Jawa Barat"],["KASHIWADO HASANATI WIJAYA","Karawang","Jawa Barat"],["LPK HIKARI INDONESIA","Karawang","Jawa Barat"],["LPK JAPINDO KARAWANG","Karawang","Jawa Barat"],["LPK JEA SERVICE INDONESIA","Karawang","Jawa Barat"],["LPK KESSAKU INDONESIA","Karawang","Jawa Barat"],["LPK MASAYUKI MITRA UTAMA","Karawang","Jawa Barat"],["LPK Masutomo Jaya Utama","Karawang","Jawa Barat"],["LPK Mitra Jinzai Indonesia","Karawang","Jawa Barat"],["LPK MOMOTARO NIHONGO GAKKOU","Karawang","Jawa Barat"],["LPK NIKKOU SKR INDONESIA","Karawang","Jawa Barat"],["LPK PT AMARTA BANGUN INDONESIA","Karawang","Jawa Barat"],["LPK PT MJI Education service","Karawang","Jawa Barat"],["LPK PT. BARAYA INDONESIA GLOBAL","Karawang","Jawa Barat"],["LPK PT. TATSUYA PERKASA SINGARA","Karawang","Jawa Barat"],["LPK YUTAKA EDUCATION CENTER","Karawang","Jawa Barat"],["LPK Buana Gogakuin","Kuningan","Jawa Barat"],["LPK MENCETAK INSAN MANDIRI","Kuningan","Jawa Barat"],["LPK Yuuki Training Center Indonesia","Kuningan","Jawa Barat"],["SAHABAT HIKARI INDONESIA","Majalengka","Jawa Barat"],["LPK ASUKA INDONESIA SUBANG","Subang","Jawa Barat"],["LPK INDONESIA NIPPON ANUGERAH","Subang","Jawa Barat"],["LPK KENJI JAYA PUTRA","Subang","Jawa Barat"],["SUBANG JAPANASE LANGUAGE CENTER","Subang","Jawa Barat"],["LPK PUTRA PUTRI INDONESIA","Sukabumi","Jawa Barat"],["LPK SEKAI INDONESIA","Sukabumi","Jawa Barat"],["LPK Wiwitan Baru Sukabumi","Sukabumi","Jawa Barat"],["PT ALDIKA TALENTA MUDA","Sukabumi","Jawa Barat"],["SHINSOU GAKKOU","Sukabumi","Jawa Barat"],["LPK AUDI PRATAMA MANDIRI INDONESIA","Sumedang","Jawa Barat"],["LPK GLOBAL MANDIRI INDONESIA","Sumedang","Jawa Barat"],["LPK MAMORU GLOBAL PARTNERS","Sumedang","Jawa Barat"],["LPK MATAHARI PERDANA","Sumedang","Jawa Barat"],["Lpk Mirai Nusantara","Sumedang","Jawa Barat"],["LPK Yayasan Japan Technical Intern Trainee Support Center","Sumedang","Jawa Barat"],["LPK Bahana Inspirasi Muda","Kota Bandung","Jawa Barat"],["LPK EIKOU KAKEHASHI INDONESIA","Kota Bandung","Jawa Barat"],["LPK HAMANA","Kota Bandung","Jawa Barat"],["LPK HARAPAN PUTERA BANDUNG INDONESIA","Kota Bandung","Jawa Barat"],["LPK HIKARI MEGUMI INDONESIA","Kota Bandung","Jawa Barat"],["LPK JI TRUST","Kota Bandung","Jawa Barat"],["LPK Kagayaki Training Center","Kota Bandung","Jawa Barat"],["LPK KOPERASI KULAK MITRA PAKUAN ARDIN JABAR","Kota Bandung","Jawa Barat"],["LPK Mulia Meisou Indonesia","Kota Bandung","Jawa Barat"],["LPK NISHI JAWA JISSHU SENTA","Kota Bandung","Jawa Barat"],["LPK Sahabat Anak dan Remaja Kreatif (SAHARA)","Kota Bandung","Jawa Barat"],["LPK SAKURA MANDIRI INDONESIA","Kota Bandung","Jawa Barat"],["LPK YAYASAN HINODE ABADI INDONESIA","Kota Bandung","Jawa Barat"],["LPK. BINA KAIGOKANGO INDONESIA CIWARUGA","Kota Bandung","Jawa Barat"],["PT JITCA INDAH PRATAMA","Kota Bandung","Jawa Barat"],["LPK ADIPATI BHUMI BHAKTI","Kota Bekasi","Jawa Barat"],["LPK ARASHI JIC BINTANG PRATAMA","Kota Bekasi","Jawa Barat"],["LPK Hashira Rizki Dunia","Kota Bekasi","Jawa Barat"],["LPK Joshakha Putri Indonesia","Kota Bekasi","Jawa Barat"],["LPK KARYA SEMESTA SEJAHTERA","Kota Bekasi","Jawa Barat"],["LPK KEBUN","Kota Bekasi","Jawa Barat"],["LPK ONE CREATIVES INDONESIA","Kota Bekasi","Jawa Barat"],["LPK PERMATA MUTIARA INDONESIA","Kota Bekasi","Jawa Barat"],["LPK PUTRI YANG MANDIRI","Kota Bekasi","Jawa Barat"],["LPK Regisa Foundation","Kota Bekasi","Jawa Barat"],["LPK SAVA JAYA ANUGERAH","Kota Bekasi","Jawa Barat"],["LPK Tomoni Marawa Abadi","Kota Bekasi","Jawa Barat"],["LPK Urara indonesia","Kota Bekasi","Jawa Barat"],["LPK YAYASAN JABUNG MAKMUR PERKASA","Kota Bekasi","Jawa Barat"],["MITRA EDUKASI SUMBERDAYA","Kota Bekasi","Jawa Barat"],["LPK DANAYASA ATMA DIPA","Kota Bogor","Jawa Barat"],["LPK JIRITSU NUSANTARA","Kota Bogor","Jawa Barat"],["LPK SHINRAI JAPAN INDONESIA","Kota Bogor","Jawa Barat"],["LPK ZEN TRAINING CENTER","Kota Bogor","Jawa Barat"],["LPK Fujiwara JLC","Kota Cirebon","Jawa Barat"],["LPK Midori Gakuin Center","Kota Cirebon","Jawa Barat"],["CANGGIH BRASTEL INDONESIA","Kota Depok","Jawa Barat"],["KOBA MIRAI JAPAN","Kota Depok","Jawa Barat"],["LPK PUDJI UTAMI","Kota Depok","Jawa Barat"],["LPK Universal Language Skills","Kota Depok","Jawa Barat"],["PT JIAEC","Kota Depok","Jawa Barat"],["LPK Generasi Penerus Bangsa","Kota Sukabumi","Jawa Barat"],["LPK GLOBAL PARTNER BRIDGE","Kota Sukabumi","Jawa Barat"],["LPK Shiawase Global Indonesia","Kota Sukabumi","Jawa Barat"],["LPK SO KIWARI KARYA MASAGI","Kota Sukabumi","Jawa Barat"],["MEGA ASIA CENDEKIA","Kota Sukabumi","Jawa Barat"],["LPK MUDA BERDAYA NUSANTARA","Kota Tasikmalaya","Jawa Barat"],["LPK SEIKO SUKAPURA INDONESIA","Kota Tasikmalaya","Jawa Barat"],["LPK ILEADER GAKUIN CENTER","Sukabumi","Jawa Barat"],["LPK Oisca Indonesia","Sukabumi","Jawa Barat"],["LPK NIHON SAHABAT BERSAMA","Banjarnegara","Jawa Tengah"],["LPK MOMIJI GAKUEN","Batang","Jawa Tengah"],["LPK WAKASHIO GAKKOU","Batang","Jawa Tengah"],["LPKS HIKARI - NBP","Batang","Jawa Tengah"],["LPK GENKI KENSHU SENTA","Blora","Jawa Tengah"],["LPK YUKI MULIA BERSAMA","Blora","Jawa Tengah"],["HOMARE ACADEMY","Boyolali","Jawa Tengah"],["LPK MAJESTA FOUNDATOIN INDONESIA","Boyolali","Jawa Tengah"],["JINSEI MICHI INDONESIA","Brebes","Jawa Tengah"],["LPK BAHTERA MITRA UNGGULAN","Brebes","Jawa Tengah"],["LPK SHINZOU PANCA INDONESIA","Brebes","Jawa Tengah"],["LPK SO KOKORO BREBES","Brebes","Jawa Tengah"],["LPK SAITAMA JAPANESE LANGUAGE SCHOOL","Cilacap","Jawa Tengah"],["LPKS AGS JAPAN GAKKOU","Cilacap","Jawa Tengah"],["LPKS SHANKARA","Cilacap","Jawa Tengah"],["LPK WISMA BERKAH SEJAHTERA","Demak","Jawa Tengah"],["LPKS EIKO GAKKOU","Grobogan","Jawa Tengah"],["CAHAYA MANDIRI INDONESIA","Karanganyar","Jawa Tengah"],["Gafu Dream Partners","Karanganyar","Jawa Tengah"],["LPK AYUMI GLOBAL ACADEMY","Karanganyar","Jawa Tengah"],["LPKS BINTANG INDO CORPORA","Kebumen","Jawa Tengah"],["LPK MUSHA","Kendal","Jawa Tengah"],["Asayaka Maju Mulia","Klaten","Jawa Tengah"],["Ayumu Gakkou","Klaten","Jawa Tengah"],["LPK AKARI EKA PRATAMA","Klaten","Jawa Tengah"],["LPK ASA COURSE INDONESIA","Klaten","Jawa Tengah"],["LPK ISMOYO JATI BERSINAR","Klaten","Jawa Tengah"],["LPK KRISTIKA MULIA SEJAHTERA","Klaten","Jawa Tengah"],["LPK PROGRES INTI SOLUSI","Klaten","Jawa Tengah"],["LPKS RISKY BERKAH JAYA","Klaten","Jawa Tengah"],["LPK JAPINDO CHIBA REFORMA","Pati","Jawa Tengah"],["LPKS PALAPA MUDA INDONESIA","Pati","Jawa Tengah"],["LPK ANGGREK INTERNATIONAL LANGUAGE COURSE","Pemalang","Jawa Tengah"],["LPK HIDEAKI","Pemalang","Jawa Tengah"],["LPK TUNAS PERSADA INDONESIA","Rembang","Jawa Tengah"],["LPK JIRITSU","Semarang","Jawa Tengah"],["LPK HUMAN SELECT INDONESIA","Sragen","Jawa Tengah"],["LPK JAPAN EDUCATION GLOBAL","Sragen","Jawa Tengah"],["LPK NAGANO LANGUAGE CENTER","Sragen","Jawa Tengah"],["LPK YORISOI CAREGIVER INDONESIA","Sragen","Jawa Tengah"],["LPK BHASKORO TRAINING EDUCATION CENTRE","Sukoharjo","Jawa Tengah"],["LPK GLOBAL ALPHA","Sukoharjo","Jawa Tengah"],["LPK SO OETOMO DIKLAT MAGANG JEPANG","Sukoharjo","Jawa Tengah"],["SATOSHI DAMARA INDONESIA","Sukoharjo","Jawa Tengah"],["LPK TERATAI GOGAKUIN","Temanggung","Jawa Tengah"],["LPK PT. ARIYO SURYANGGONO PERKASA","Wonogiri","Jawa Tengah"],["REMINDO YUME UTAMA","Wonogiri","Jawa Tengah"],["SARI AGUNG ABADI JAYA","Wonogiri","Jawa Tengah"],["IINE INTERNATIONAL","Kota Magelang","Jawa Tengah"],["LPK SERBAINDO","Kota Salatiga","Jawa Tengah"],["LPK TOYO MANDIRI","Kota Salatiga","Jawa Tengah"],["Kizuna mitra indonesia","Kota Semarang","Jawa Tengah"],["LPK MARTANI","Kota Semarang","Jawa Tengah"],["LPK. AISHIRO GAKUEN","Kota Semarang","Jawa Tengah"],["PT.TACHI GAKKOU INTERNUSA","Kota Semarang","Jawa Tengah"],["Yutaka Mitra Indonesia","Kota Semarang","Jawa Tengah"],["Lpk Aoisora Sinar Indonesia","Kota Surakarta","Jawa Tengah"],["LPK AQNESIA GLOBAL SOLO","Kota Surakarta","Jawa Tengah"],["LPK BINTANG DARMA INTAMA","Kota Surakarta","Jawa Tengah"],["LPK FUJIYAMA GLOBAL INDONESIA","Kota Surakarta","Jawa Tengah"],["LPK IWA KYO INDONESIA","Kota Surakarta","Jawa Tengah"],["LPK SAKURA GAKUIN","Kota Surakarta","Jawa Tengah"],["LPK MITRA BUDI LESTARI","Kota Tegal","Jawa Tengah"],["LPK MITRA JAYA INDONESIA","Magelang","Jawa Tengah"],["LPK MAGITA JAYA PERKASA","Semarang","Jawa Tengah"],["LPK UNIVERSAL JAPAN COURSE","Semarang","Jawa Tengah"],["LPK NUSANTARA GAKKOU BANYUWANGI","Banyuwangi","Jawa Timur"],["LPK SUPIT URANG PERKASA","Banyuwangi","Jawa Timur"],["LPK ALZA AFAN BERKAH","Blitar","Jawa Timur"],["LPK FUKUTOMI JAPANESE SCHOOL","Blitar","Jawa Timur"],["LPK MIRAI GRESIK","Gresik","Jawa Timur"],["LPK OMOIYARI PERMATA INDONESIA","Gresik","Jawa Timur"],["DAIMA AKADEMI NUSANTARA","Jombang","Jawa Timur"],["LPK OOSAKA GAKKOU","Kediri","Jawa Timur"],["LPK KANADE INDONESIA BERKAH","Madiun","Jawa Timur"],["LPK TAKAHASHI INDONESIA","Madiun","Jawa Timur"],["LPK Azzahra","Malang","Jawa Timur"],["LPK SOLUSI TERAMPIL GLOBAL","Mojokerto","Jawa Timur"],["LPK BINA NUSANTARA SEJAHTERA","Ponorogo","Jawa Timur"],["LPK Nika Nusantara Global","Ponorogo","Jawa Timur"],["SUKAKU BERSAMA ABADI","Ponorogo","Jawa Timur"],["LPK BINTANG HIGASHI JAVA","Sidoarjo","Jawa Timur"],["LPK MANABU INSAN MULIA","Sidoarjo","Jawa Timur"],["LPK PERWITA NUSARAYA","Sidoarjo","Jawa Timur"],["LPK SAHABAT JEPANG INDONESIA","Sidoarjo","Jawa Timur"],["LPK SHINICHI GAKUEN","Sidoarjo","Jawa Timur"],["LPK SUMBER JASA KREATIF","Sidoarjo","Jawa Timur"],["LPK Duta Mandiri Indonesia","Tulungagung","Jawa Timur"],["LPK HARAPAN PUTERA INDONESIA","Tulungagung","Jawa Timur"],["LPK Fajar Internasional","Kota Malang","Jawa Timur"],["PT. LPK Mitra Sarana Sejahtera","Kota Malang","Jawa Timur"],["KAMPUH TEKNIK MADANI","Kota Surabaya","Jawa Timur"],["KAMPUH WELDING INDONESIA","Kota Surabaya","Jawa Timur"],["LPK RYOSHIN HARAPAN EDUKASI","Kota Surabaya","Jawa Timur"],["NGC Education Center","Kota Surabaya","Jawa Timur"],["LPK FURUSATO INDONESIA","Malang","Jawa Timur"],["HAJIMARU LEARNING STUDIO","Kota Pontianak","Kalimantan Barat"],["LPK BORNEO RAYA KHATULISTIWA","Kota Pontianak","Kalimantan Barat"],["LPK MASARU SKILL TRAINING","Kota B A T A M","Kepulauan Riau"],["LPK Credible College","Kota Batam","Kepulauan Riau"],["LPK MITRA KREASI PANDIKA","Lampung Selatan","Lampung"],["LPK SAKURA INDONESIA","Lampung Selatan","Lampung"],["KHASHA JAPANESE LANGUAGE CENTER","Lampung Timur","Lampung"],["LPK GEMILANG PANDU ARTHA","Lampung Timur","Lampung"],["LPK NAGOYA COURSE CENTER","Lampung Timur","Lampung"],["LPK SEIKOU AGENG","Lampung Timur","Lampung"],["CHUOO MANDIRI","Pesawaran","Lampung"],["LPK JIEMA","Kota Metro","Lampung"],["LPK TAKASHI MITSUYA INDONESIA","Kota Metro","Lampung"],["LOMBOK GLOBAL EDUCATION","Lombok Barat","Nusa Tenggara Barat"],["LPK KARYA JAYA ABADI","Lombok Barat","Nusa Tenggara Barat"],["LPK PT ARK JINZAI SOLUSI","Lombok Tengah","Nusa Tenggara Barat"],["LPK SAKURA ANGKASA SEJAHTERA","Lombok Tengah","Nusa Tenggara Barat"],["LPK TAJI","Lombok Tengah","Nusa Tenggara Barat"],["LPK HIGASHI WAKAI INDONESIA","Lombok Timur","Nusa Tenggara Barat"],["LPK INSAN MANDIRI MEDIATAMA","Lombok Timur","Nusa Tenggara Barat"],["LPK MULIA UTAMA LOMBOK","Lombok Timur","Nusa Tenggara Barat"],["LPK SHINORI INDONESIA CENTER","Lombok Timur","Nusa Tenggara Barat"],["LPK NICHINI KAIGO SCHOOL","Kota Bima","Nusa Tenggara Barat"],["LPK JURUSAN UTAMA NIPPON","Kota Mataram","Nusa Tenggara Barat"],["LPK LOGIKA INTERNASIONAL","Kota Mataram","Nusa Tenggara Barat"],["LPK LPB3A","Kota Mataram","Nusa Tenggara Barat"],["LPK NON STYLE INTERNATIONAL SCHOOL","Kota Mataram","Nusa Tenggara Barat"],["LPK Upskill Seek Management","Kota Mataram","Nusa Tenggara Barat"],["PT Cahaya Subarashi Indonesia","Kota Pekanbaru","Riau"],["LPK SAKURA MEDIKA INDONESIA","Gowa","Sulawesi Selatan"],["LPK Yawata Edukasi Senter","Gowa","Sulawesi Selatan"],["LPK Dragon Aichi Indonesia","Kota Makassar","Sulawesi Selatan"],["LPK SHINJIRU MIRAI INDONESIA","Kota Makassar","Sulawesi Selatan"],["YAYASAN SHIN INDONESIA","Kota Makassar","Sulawesi Selatan"],["Megumi Jaindo Cooperation","Kota Palopo","Sulawesi Selatan"],["LPK QUEEN SHIAWASE INDONESIA","Kota Palu","Sulawesi Tengah"],["LPK SEKAI MIRAI CEMERLANG INDONESIA","Kota Palu","Sulawesi Tengah"],["LPK. PT KINKI SULTRA SINERGI","Kota Kendari","Sulawesi Tenggara"],["LPK Bintang Manado","Minahasa","Sulawesi Utara"],["LPK Kibounohikari Internasional Indonesia","Minahasa","Sulawesi Utara"],["LPK TSUNAGU JAPAN INDONESIA","Minahasa","Sulawesi Utara"],["LPK Yayasan Lengkong Kita Nuaya","Kota Bitung","Sulawesi Utara"],["LPK Cahaya Matahari Manado","Kota Manado","Sulawesi Utara"],["LPK Hikari Haruka Indonesia","Kota Manado","Sulawesi Utara"],["LPK JULIAN INDONESIA IWATE","Kota Manado","Sulawesi Utara"],["LPK LIA CENTRAL JAYA","Kota Manado","Sulawesi Utara"],["LPK MATAHARI TERBIT","Kota Manado","Sulawesi Utara"],["LPK YUTA TENGKER MULIA","Kota Manado","Sulawesi Utara"],["LPK JTC Putra Solok Selatan","Solok Selatan","Sumatera Barat"],["LPK AL FADANI","Kota Padang","Sumatera Barat"],["LPK Asa Merdeka","Kota Padang","Sumatera Barat"],["LPK Asia Training Center Padang","Kota Padang","Sumatera Barat"],["LPK RANAH SAIYO SAKATO","Kota Padang","Sumatera Barat"],["LPK Sakura Mekar","Kota Padang","Sumatera Barat"],["LPK YUKO TESA MIRAI","Kota Padang","Sumatera Barat"],["LPK ZURI'S GAKKOU","Kota Padang","Sumatera Barat"],["LPK KOUFUKU DARUMA INDONESIA","Deli Serdang","Sumatera Utara"],["HIROTRUST TRAINING CENTRE","Langkat","Sumatera Utara"],["LPK MITRA MARU GROUP","Langkat","Sumatera Utara"],["NISHIDA GROUP INDONESIA","Langkat","Sumatera Utara"],["LPK MORI CENTRE","Tapanuli Utara","Sumatera Utara"],["LPK GANBATTE","Kota Medan","Sumatera Utara"],["LPK PEMABA","Kota Medan","Sumatera Utara"],["LPK SAKURA EDUCATION","Kota Medan","Sumatera Utara"],["YAYASAN JISSHO","Kota Medan","Sumatera Utara"],["LPK SEIKOU EDUCATION","Kota Pematangsiantar","Sumatera Utara"],["NCL Madiun","Kota Madiun","Jawa Timur"],["LPK PUDJI UTAMI","Tangerang","Banten"],["BINAWAN INTI UTAMA","Kota Jakarta Timur","DKI Jakarta"],["MAYAGI GLOBAL SWASTIKA","Bekasi","Jawa Barat"],["LPK Majime Indonesia","Bogor","Jawa Barat"],["BINAWAN (lokasi Cianjur)","Cianjur","Jawa Barat"],["LPK Darinol Inovasi Indonesia (Go Global)","Kota Bandung","Jawa Barat"],["LPK NAYAKA","Kota Bekasi","Jawa Barat"],["SUMBER DAYA GENERASI MANDIRI","Kota Bekasi","Jawa Barat"],["LPK Bikra Indonesia","Kota Sukabumi","Jawa Barat"],["LPK Kiwamaru Academy","Kota Tasikmalaya","Jawa Barat"],["JACKO EDUCATION INTERNATIONAL - CILACAP","Cilacap","Jawa Tengah"],["RAMSINDO MITRA SUKSES - SRAGEN","Sragen","Jawa Tengah"],["LPK Mitra Asia","Kota Malang","Jawa Timur"],["LPK SMART PLUS ACADEMY","Pringsewu","Lampung"],["LPK Mitra Edukai","Kota Palu","Sulawesi Tengah"],["BPVP Padang","Kota Padang","Sumatera Barat"],["LPK Putri Tunggal Jayaabadi","Kota Palembang","Sumatera Selatan"],["Balai Pelatihan Vokasi dan Produktivitas Banda Aceh","Kota Banda Aceh","Aceh"],["BPVP Banda Aceh","Kota Banda Aceh","Aceh"],["LP3I Business College Banda Aceh","Kota Banda Aceh","Aceh"],["UPTD BLKI ACEH UTARA","Kota Lhokseumawe","Aceh"],["LPK Apollonia International","Kota Denpasar","Bali"],["LPK PRODIGI","Tangerang","Banten"],["LPK Zai Japan","Kota Serang","Banten"],["LPK MUSHA Tangerang","Kota Tangerang Selatan","Banten"],["Dinas Ketenagakerjaan dan Transmigrasi Kabupaten Bengkulu Tengah","Bengkulu Tengah","Bengkulu"],["EL RAHMA BENGKULU","Kota Bengkulu","Bengkulu"],["Libra Education Institute","Kota Bengkulu","Bengkulu"],["Yayasan Bahasa dan Edukasi Little Bee","Kota Bengkulu","Bengkulu"],["LPK Genesis Talent Academy","Bantul","DI Yogyakarta"],["LPK GLOBAL HARSU MANDIRI CAB. YOGYAKARTA","Sleman","DI Yogyakarta"],["Bina Insani MTC Yogyakarta","Kota Yogyakarta","DI Yogyakarta"],["Duta Persada","Kota Yogyakarta","DI Yogyakarta"],["YORISOI CENDEKIAWAN INSAN ATAMA","Kota Yogyakarta","DI Yogyakarta"],["Pusat Pelatihan Kerja Daerah Jakarta Pusat","Kota Jakarta Pusat","DKI Jakarta"],["Pusat Pelatihan Kerja Daerah Jakarta Selatan","Kota Jakarta Selatan","DKI Jakarta"],["LPK Cipta Karya Intelektual","Kota Jakarta Timur","DKI Jakarta"],["Pusat Pelatihan Kerja Pengembangan Industri","Kota Jakarta Timur","DKI Jakarta"],["Pusat Pelatihan Kerja Daerah Jakarta Utara","Kota Jakarta Utara","DKI Jakarta"],["UPTD BLK DISKOPNAKER KABUPATEN KERINCI","Kerinci","Jambi"],["LPK GENTALA HOSPITALITY SCHOOL","Kota Jambi","Jambi"],["LPK AITEN","Bandung","Jawa Barat"],["LPK Megumi (Bandung)","Bandung","Jawa Barat"],["LPK Yukari Japan Indonesia","Bandung","Jawa Barat"],["LPK Putra Mandiri Berkarya","Cirebon","Jawa Barat"],["DEWA AKSARA NUSANTARA","KOTA DEPOK","Jawa Barat"],["LPK SEOULINA","Bandung","Jawa Barat"],["LPK PRAMUDITA CIKARANG","Bekasi","Jawa Barat"],["PT Tiga Multi Global","Bekasi","Jawa Barat"],["LPK INNOVATE","Bogor","Jawa Barat"],["LPK KEMANGA MAXIMA BERDIKARI","Bogor","Jawa Barat"],["UPTD Latihan Kerja Disnaker Kabupaten Ciamis","Ciamis","Jawa Barat"],["Rumah Cipta Kerja","Cianjur","Jawa Barat"],["UPTD BALAI LATIHAN KERJA KABUPATEN CIANJUR","Cianjur","Jawa Barat"],["LPK HANGGUGO HAKWON","Cirebon","Jawa Barat"],["LPK Kenzo","Cirebon","Jawa Barat"],["LPK SENTOSA KARYA ADITAMA","Cirebon","Jawa Barat"],["LPK. OVICK COMPUTER","Cirebon","Jawa Barat"],["MIRAE LANGUAGE CENTER CIREBON","Cirebon","Jawa Barat"],["LPK Kanagara Satya Tama","Garut","Jawa Barat"],["LPK MANTIS (Mandiri Tiga Serangkai)","Garut","Jawa Barat"],["HANAMAN NIHON","Indramayu","Jawa Barat"],["HARAJUKU","Indramayu","Jawa Barat"],["LPK Dhimia Indramayu","Indramayu","Jawa Barat"],["LPK GADING TRAINING CENTRE","Indramayu","Jawa Barat"],["LPK SEIKOU INDRAMAYU","Indramayu","Jawa Barat"],["UPTD BLK Indramayu","Indramayu","Jawa Barat"],["Hayashi Partindo Makmur","Karawang","Jawa Barat"],["LPK Kelas Jepang Pangandaran (KJP)","Pangandaran","Jawa Barat"],["BLKLN NUR FAUZAN SEJAHTERA","Subang","Jawa Barat"],["SEIKO SUPPORT CENTER INDONESIA","Tasikmalaya","Jawa Barat"],["LPK ANDALAN NUSANTARA","Kota Bandung","Jawa Barat"],["LPK CAHAYA TANU SUDRAJAT","Kota Bandung","Jawa Barat"],["LPK Manpower Indonesia Jepang","Kota Bandung","Jawa Barat"],["UPTD Layanan Terpadu Satu Atap Pekerja Migran Indonesia","Kota Bandung","Jawa Barat"],["LPK DELTA INDONESIA","Kota Bekasi","Jawa Barat"],["LPK PUTRA JABUNG BERKARYA","Kota Bekasi","Jawa Barat"],["LPK Tiaranas Ronagemilang","Kota Cirebon","Jawa Barat"],["BLK KOTA SUKABUMI","Kota Sukabumi","Jawa Barat"],["UPT BLK DINAS TENAGA KERJA","Kota Sukabumi","Jawa Barat"],["LPK SAHAJA","Sukabumi","Jawa Barat"],["LPK Sudirman Banjarnegara","Banjarnegara","Jawa Tengah"],["PT GLOBAL MERCY INDONESIA","Banjarnegara","Jawa Tengah"],["LPK CITRA INDOTECH JAYA","Banyumas","Jawa Tengah"],["LPK ARUMI EDUKASI INDONESIA","Batang","Jawa Tengah"],["YAYASAN MAJESTA BOYOLALI","Boyolali","Jawa Tengah"],["Passion Japan Indonesia","Brebes","Jawa Tengah"],["ITCO Japan","Cilacap","Jawa Tengah"],["LPK Akemi","Cilacap","Jawa Tengah"],["LPK MASTER","Cilacap","Jawa Tengah"],["LPK Tri Pandu Luas Eduka","Cilacap","Jawa Tengah"],["LPKS JAPAN GO","Cilacap","Jawa Tengah"],["LPKS SONAGI","Cilacap","Jawa Tengah"],["LPKS SHIYUU (SEMESTA HARAPAN INDONESIA YULI UTAMI","Grobogan","Jawa Tengah"],["BERSAMA KIAN SUKSES","Karanganyar","Jawa Tengah"],["HARVEST KOREAN COURSE","Karanganyar","Jawa Tengah"],["Hinode Mandiri","Karanganyar","Jawa Tengah"],["LPK Raya Permata Mandiri","Karanganyar","Jawa Tengah"],["LPK ERCELIA FUJIKO BERDIKARI","Kebumen","Jawa Tengah"],["LPK Shiawase","Kebumen","Jawa Tengah"],["LPKS X-JAPAN","Kebumen","Jawa Tengah"],["LPK Arni Family Pegandon","Kendal","Jawa Tengah"],["Bina Insani MTC Magelang","Magelang","Jawa Tengah"],["LPK Lestari","Pati","Jawa Tengah"],["LPKS YEONGNIHEYO","Pati","Jawa Tengah"],["LPK KANAZAWA","Pemalang","Jawa Tengah"],["LPK MUTIARA PRATAMA GAKKOU","Pemalang","Jawa Tengah"],["Widuri Training Centre","Pemalang","Jawa Tengah"],["LPK Mitra Aditama","Purbalingga","Jawa Tengah"],["LPKS KIIROI HANA GAKKOU PURWOREJO","Purworejo","Jawa Tengah"],["EXCELLENT AUTHENTIC SCHOOL (EXOTIC)","Sukoharjo","Jawa Tengah"],["LPK ALVY","Wonosobo","Jawa Tengah"],["Tadashi Samudera Global","Wonosobo","Jawa Tengah"],["Graha Wisata","Kota Semarang","Jawa Tengah"],["LPK BIMA YOSHINDO HUTAMA SEMARANG","Kota Semarang","Jawa Tengah"],["BPVP Surakarta","Kota Surakarta","Jawa Tengah"],["UPTD Kawasan Sains dan Teknologi Solo Technopark","Kota Surakarta","Jawa Tengah"],["YUKIMAGA ABADI","Kota Surakarta","Jawa Tengah"],["LPK Ilalang Gakkou","Tegal","Jawa Tengah"],["LPK Asahi Nihongo Gakkou","Blitar","Jawa Timur"],["LPK Masayu Gakkou","Bojonegoro","Jawa Timur"],["Kimssaem Language Center","Kediri","Jawa Timur"],["LPK ATSUMI JAYA INDONESIA","Kediri","Jawa Timur"],["al gunnah","Madiun","Jawa Timur"],["LPK BERHASIL LANGGENG KENCANA","Madiun","Jawa Timur"],["LPKS KOGAS NUSANTARA","Madiun","Jawa Timur"],["LPK GANGNAM MAGETAN","Magetan","Jawa Timur"],["NAVREN MAJU BERSAMA","Magetan","Jawa Timur"],["LPK BUSAN NGAWI","Ngawi","Jawa Timur"],["EKA MANAGEMENT CIPTA SEJAHTERA","Ponorogo","Jawa Timur"],["LPK ASA HIKARI MULYA","Ponorogo","Jawa Timur"],["LPK Kenichi Japan Center (Furusato Tulungagung)","Tulungagung","Jawa Timur"],["LPK KRESNA INFORMATIKA","Tulungagung","Jawa Timur"],["LPK NUR MADINAH TULUNGAGUNG","Tulungagung","Jawa Timur"],["LPK Masashi Gakkou Indonesia","Kota Batu","Jawa Timur"],["LPK Universitas Merdeka Malang","Kota Malang","Jawa Timur"],["PRIMA DUTA SEJATI MALANG","Kota Malang","Jawa Timur"],["PT. Media Hati","Kota Surabaya","Jawa Timur"],["UPT Pelatihan Kerja dan Produktivitas Tenaga Kerja Provinsi Kalimantan Barat","Kota Pontianak","Kalimantan Barat"],["Pusat International Study Connect","Tanah Laut","Kalimantan Selatan"],["LPP ENTER","Kota Banjarbaru","Kalimantan Selatan"],["ENTER","Kotawaringin Barat","Kalimantan Tengah"],["BPVP Samarinda","Kota Samarinda","Kalimantan Timur"],["Dinas Tenaga Kerja Kota Pangkal Pinang","Kota Pangkal Pinang","Kepulauan Bangka Belitung"],["LPK Ayabe","Lampung Selatan","Lampung"],["Gakusho Training Center","Lampung Tengah","Lampung"],["LPK Smart Kids","Lampung Tengah","Lampung"],["LPK Kosai Center","Lampung Timur","Lampung"],["Matsumoto Indonesia","Pesawaran","Lampung"],["LPK FUJIYAMA CENTER","Kota Metro","Lampung"],["LPK JGI METRO","Kota Metro","Lampung"],["LPK Yamamori","","Lampung"],["LPK BUNDA SEJATI","Lombok Tengah","Nusa Tenggara Barat"],["LPK LP2GM","Lombok Tengah","Nusa Tenggara Barat"],["LPKS Assyuro Lombok Creative ALC","Lombok Timur","Nusa Tenggara Barat"],["Balai Kerja Mataram","Kota Mataram","Nusa Tenggara Barat"],["LPKN MATARAM","Kota Mataram","Nusa Tenggara Barat"],["Dinas Tenaga Kerja dan Transmigrasi Provinsi Riau","Kota Pekanbaru","Riau"],["TOYA CREATIVE INSTITUTE","Kota Palu","Sulawesi Tengah"],["LPK Aifa Sumbar","Pasaman","Sumatera Barat"],["LPKS Cendekia Muslim","Sijunjung","Sumatera Barat"],["IBTI TRAINING CENTER","Kota Bukittinggi","Sumatera Barat"],["LPK Smart College","Kota Padang","Sumatera Barat"],["LPK D'SAKURA CENDEKIA","Ogan Komering Ilir","Sumatera Selatan"],["LPK Trijasa","Kota Palembang","Sumatera Selatan"],["LPK OSAMARU JAPANESE GAKKOU","Kota Prabumulih","Sumatera Selatan"],["Lembaga Pelatihan Kerja (LPK) ZIONA","Kota Gunungsitoli","Sumatera Utara"],["LPK Aneka Talenta Nusantara","Kota Medan","Sumatera Utara"],["LPK GUNUNG SERIBU PERMATA","Kota Medan","Sumatera Utara"],["LPK Hideyoshi Medan","Kota Medan","Sumatera Utara"],["LPK SEKAI","Kota Medan","Sumatera Utara"],["LPK YUME HOSHI EDUCATION","Kota Medan","Sumatera Utara"],["MAJIME TRAINING CENTRE","Kota Medan","Sumatera Utara"],["PT MSS HUB GROUP INDONESIA","Kota Medan","Sumatera Utara"],["LPK GRAHA LATIH EKSELENTA ( GLE )","Kota Yogyakarta","DI Yogyakarta"],["PT Fuji Bijak Prestasi","","DKI Jakarta"],["LPK Rizky","","Belum dipetakan"],["Institut Seni Indonesia Bali","Kota Denpasar","Bali"],["Universitas Negeri Yogyakarta","Sleman","DI Yogyakarta"],["Universitas Pertamina","Kota Jakarta Selatan","DKI Jakarta"],["Universitas Indonesia","Kota Depok","Jawa Barat"],["Dejavato Foundation","Kota Semarang","Jawa Tengah"],["Universitas Muhammadiyah Yogyakarta","Bantul","DI Yogyakarta"],["Universitas Gadjah Mada","Sleman","DI Yogyakarta"],["Universitas Jenderal Achmad Yani Yogyakarta","Sleman","DI Yogyakarta"],["Universitas Pembangunan Nasional Veteran Yogyakarta","Sleman","DI Yogyakarta"],["CV Media Global Indonesia","","DI Yogyakarta"],["Kedutaan Besar Jepang di Indonesia","Kota Jakarta Pusat","DKI Jakarta"],["Kementerian Pemuda dan Olahraga (Kemenpora)","Kota Jakarta Pusat","DKI Jakarta"],["Bina Antarbudaya (AFS Indonesia)","Kota Jakarta Selatan","DKI Jakarta"],["Kementerian Pelindungan Pekerja Migran Indonesia (KP2MI)","Kota Jakarta Selatan","DKI Jakarta"],["PT Wiyata Indo Global","Kota Jakarta Selatan","DKI Jakarta"],["The Japan Foundation, Jakarta","Kota Jakarta Selatan","DKI Jakarta"],["BAZNAS RI","Kota Jakarta Timur","DKI Jakarta"],["Universitas Padjadjaran","Sumedang","Jawa Barat"],["Kemnaker RI – IM Japan (kantor Indonesia)","Kota Bekasi","Jawa Barat"],["Universitas Jenderal Soedirman","Banyumas","Jawa Tengah"],["STIKES Estu Utomo","Boyolali","Jawa Tengah"],["Universitas Veteran Bangun Nusantara","Sukoharjo","Jawa Tengah"],["Universitas Tidar","Kota Magelang","Jawa Tengah"],["GREAT Indonesia","Kota Salatiga","Jawa Tengah"],["Universitas Dian Nuswantoro","Kota Semarang","Jawa Tengah"],["Universitas Diponegoro","Kota Semarang","Jawa Tengah"],["Universitas Islam Batik Surakarta","Kota Surakarta","Jawa Tengah"],["Universitas Slamet Riyadi","Kota Surakarta","Jawa Tengah"],["Universitas Tunas Pembangunan","Kota Surakarta","Jawa Tengah"],["Institut Teknologi Sepuluh Nopember","Kota Surabaya","Jawa Timur"],["Universitas Palangka Raya","Kota Palangka Raya","Kalimantan Tengah"],["Disnakertrans Provinsi Nusa Tenggara Barat","Kota Mataram","Nusa Tenggara Barat"],["Universitas Hasanuddin","Kota Makassar","Sulawesi Selatan"],["Universitas Muhammadiyah Makassar","Kota Makassar","Sulawesi Selatan"],["LPK GRAHA LATIH EKSELENTA","Sleman","DI Yogyakarta"],["LPK Sarekah Insan Atama Foundation","Kota Jakarta Timur","DKI Jakarta"],["LPK INDONESIA JAPAN MUSUBI","Kota Bandung","Jawa Barat"],["LPK ELEMEN INTERNASIONAL PELANGI","Badung","Bali"],["LPK Terakoya","Badung","Bali"],["LPK Bulan Palapa","Bangli","Bali"],["LPK Bali Bina Mandiri","Jembrana","Bali"],["LPK Asia Pasifik Ekonomi Kooperasi","Tangerang","Banten"],["LPK NISSHO SETIA INDONESIA","Tangerang","Banten"],["LPK SAKURA MITRA INTERNASIONAL","Tangerang","Banten"],["LPK JAPAN INDONESIA ALIANSI","Tangerang","Banten"],["LPK Fujindo Servis Indonesia","Kota Jakarta Selatan","DKI Jakarta"],["LPK Gakushudo","Kota Jakarta Selatan","DKI Jakarta"],["LPK AISHIN INDONESIA","Kota Jakarta Timur","DKI Jakarta"],["LPK YAYASAN KASHIKOI JAPANESE TRAINING CENTER","Bandung","Jawa Barat"],["LPK NEPMA LENTERA INDONESIA","Bekasi","Jawa Barat"],["LPK. SAIKO JAYA SUKSES","Bekasi","Jawa Barat"],["LPK Binawan","Cianjur","Jawa Barat"],["LPK MAMORU NIHONGO GAKKOU","Cianjur","Jawa Barat"],["Lpk minna no hiroba","Cianjur","Jawa Barat"],["LPK DHARMAKERTA RAHARJA","Cirebon","Jawa Barat"],["PT INDRAMAYU KAN JAPAN","Indramayu","Jawa Barat"],["PT JAPANNESIA LANGUAGE SCHOOL","Indramayu","Jawa Barat"],["LPK Bakti Kencana Jaya Mulya","Kuningan","Jawa Barat"],["LPK Global Asia Shakaindo","Pangandaran","Jawa Barat"],["LPK HIKARI MAN POWER","Purwakarta","Jawa Barat"],["LPK Yayasan Japan Technical Center","Sumedang","Jawa Barat"],["LPK Indopuraja Teknika","Kota Bandung","Jawa Barat"],["LPK PURNA YUDHA PRAKASA","Kota Bandung","Jawa Barat"],["LPK INOVASI BIMBINGAN TERPERCAYA","Kota Bekasi","Jawa Barat"],["LPK Kizoku","Kota Bekasi","Jawa Barat"],["LPK MERAKI ASA KHATULISTIWA","Kota Bekasi","Jawa Barat"],["LPK Taihou Fusion Organization Indonesia Japan","Kota Bekasi","Jawa Barat"],["LPK TSUBAME JAPANESE LANGUAGE TRAINING CENTER","Kota Bekasi","Jawa Barat"],["LPK ANTAR NUSA AVIASI","Kota Cimahi","Jawa Barat"],["PT. SINAR WORLD INDONESIA","Kota Depok","Jawa Barat"],["GENERASI PUTRA BANGSA","Kota Sukabumi","Jawa Barat"],["LPK International Professional Intitute (IPI)","Kota Sukabumi","Jawa Barat"],["LPK ERAI INDONESIA","Kota Tasikmalaya","Jawa Barat"],["LPK Mulia Mandiri Abadi","Kota Tasikmalaya","Jawa Barat"],["LPK HANGGUK NIPPON","Brebes","Jawa Tengah"],["LPK Seafer Sumber Daya","Kendal","Jawa Tengah"],["LPK Akari Jawa Indonesia","Klaten","Jawa Tengah"],["LPK Midori Gakkou","Pati","Jawa Tengah"],["LPK ABDI DARMA UTAMA","Tegal","Jawa Tengah"],["LPK Shinju","Kota Semarang","Jawa Tengah"],["Magdy Indonesia","Semarang","Jawa Tengah"],["LPK KOUGAS WIJAYA NUSA","Banyuwangi","Jawa Timur"],["PT. YOTSUBA UNIVERSAL INDONESIA","Banyuwangi","Jawa Timur"],["LPK KAZOKU INDONESIA CENTER","Kediri","Jawa Timur"],["LPK Kizuna","Sidoarjo","Jawa Timur"],["LPK HIMAWARI","Tulungagung","Jawa Timur"],["LPK KESUMA KARYA BANGSA","Malang","Jawa Timur"],["LPK VIVA CIPTA MIRAI","Malang","Jawa Timur"],["LPK IKAPEKSI MITRA SINERGI","Kota Metro","Lampung"],["LPK MIRAI MUKI INDONESIA","Kota Mataram","Nusa Tenggara Barat"],["LPK YAYASAN OMOTENASHI","Barru","Sulawesi Selatan"],["LPK TSUNAGARU INDONESIA","Gowa","Sulawesi Selatan"],["LPK MACCA INSPIRASI NUSANTARA","Kota Makassar","Sulawesi Selatan"],["LPK MALEO GOGAKUIN PALU","Kota Palu","Sulawesi Tengah"],["LPK PROKLAMATOR","Kota Padang","Sumatera Barat"],["LPK Hikari Sumut","Kota Medan","Sumatera Utara"],["LPK PT. GAPINDO GEMILANG PRESTASI INDONESIA","Kota Medan","Sumatera Utara"]];
+let EXTRA = [], LPKSEL = '';
+const lc = v => String(v).toLowerCase();
+function lpkShow(q) {
+  const t = lc(q).split(/\s+/).filter(Boolean), all = DIR.concat(EXTRA);
+  let res = t.length ? all.filter(x => { const h = lc(x[0] + ' ' + x[1] + ' ' + x[2]); return t.every(w => h.includes(w)); }) : all.slice();
+  const f = t[0] || '~';
+  res.sort((a, b) => (lc(b[0]).startsWith(f) ? 1 : 0) - (lc(a[0]).startsWith(f) ? 1 : 0));
+  res = res.slice(0, 8);
+  const ul = $('lpkList'); ul._res = res;
+  ul.innerHTML = res.map((x, i) => '<li role="option" data-i="' + i + '"><b>' + esc(x[0]) + '</b><small>' + esc([x[1], x[2]].filter(Boolean).join(', ')) + '</small></li>').join('') +
+    '<li role="option" data-o="1"><b>Lainnya</b><small>LPK saya tidak ada di daftar</small></li>';
+  ul.hidden = false; $('lpkQ').setAttribute('aria-expanded', 'true');
+}
+function lpkHide() { $('lpkList').hidden = true; $('lpkQ').setAttribute('aria-expanded', 'false'); }
+$('lpkQ').addEventListener('input', () => { LPKSEL = ''; $('lpkOther').hidden = true; $('lpkHint').textContent = 'Pilih salah satu dari daftar yang muncul, atau pilih "Lainnya".'; lpkShow($('lpkQ').value); });
+$('lpkQ').addEventListener('focus', () => { if (!LPKSEL) lpkShow($('lpkQ').value); });
+$('lpkList').addEventListener('pointerdown', e => {
+  const li = e.target.closest('li'); if (!li) return;
+  e.preventDefault();
+  if (li.dataset.o) { LPKSEL = 'LAINNYA'; $('lpkQ').value = 'Lainnya (tidak ada di daftar)'; $('lpkOther').hidden = false; $('lpkHint').textContent = 'Tulis nama LPK kamu di kolom bawah (boleh dikosongkan).'; }
+  else { LPKSEL = $('lpkList')._res[+li.dataset.i][0]; $('lpkQ').value = LPKSEL; $('lpkOther').hidden = true; $('lpkHint').textContent = 'LPK terpilih. Ketik ulang kalau mau mengganti.'; }
+  lpkHide();
+});
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.cb')) lpkHide(); });
+
+async function init() {
+  try {
+    CFG = await api({ action: 'config' }, null, 'Memuat halaman');
+  } catch (e) {
+    return showLoadErr('Halaman belum bisa memuat data. Periksa koneksi lalu muat ulang.');
+  }
+  if (!CFG.ok) return showLoadErr('Halaman belum bisa dipakai. Hubungi PIC JP SMART SIM.');
+  const b = $('banner');
+  b.hidden = false;
+  b.innerHTML = '<strong>SIM gratis, ambil langsung di booth</strong>Daftar dulu di sini, lalu datang ke ' + esc(CFG.info_booth) + '.';
+  EXTRA = (CFG.lpk || []).map(l => [l.nama_lpk, '', '']);
+  $('form').hidden = false;
+}
+
+function showLoadErr(msg) { const e = $('loadErr'); e.textContent = msg; e.hidden = false; }
+
+
+$('form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const err = $('err'); err.hidden = true;
+  if (!LPKSEL) { err.textContent = 'Pilih LPK dari daftar, atau pilih "Lainnya".'; err.hidden = false; return; }
+  const payload = {
+    action: 'daftar',
+    nama: $('nama').value, whatsapp: $('wa').value, prefektur: $('pref').value,
+    sosmed_platform: $('sosPlat').value, sosmed_akun: $('sosAkun').value,
+    lpk: LPKSEL, lpk_lainnya: $('lpkOther').value, setuju: $('setuju').checked, website: $('website').value,
+  };
+  const btn = $('btn'); const label = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Mengirim...';
+  try {
+    const r = await api(null, payload);
+    if (!r.ok) throw new Error(r.error || 'Pendaftaran gagal. Coba lagi.');
+    renderDone(r);
+  } catch (e) {
+    err.textContent = e.message || 'Pendaftaran gagal. Periksa koneksi lalu coba lagi.';
+    err.hidden = false;
+    btn.disabled = false; btn.textContent = label;
+  }
+});
+
+// Gambar tiket (PNG): QR berisi kode tiket apa adanya + kode dalam huruf besar, siap disimpan ke galeri
+function makeTicketPng(id) {
+  if (typeof qrcode === 'undefined') return '';
+  try {
+    const q = qrcode(0, 'M'); q.addData(id); q.make();
+    const n = q.getModuleCount(), quiet = 4, cell = Math.max(4, Math.floor(480 / (n + 2 * quiet)));
+    const side = cell * (n + 2 * quiet), W = 640, y0 = 110, H = y0 + side + 150;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    g.textAlign = 'center'; g.fillStyle = '#d4005a'; g.font = '800 38px "Plus Jakarta Sans",system-ui,sans-serif';
+    g.fillText('JP SMART SIM', W / 2, 54);
+    g.fillStyle = '#7b6687'; g.font = '600 21px "Plus Jakarta Sans",system-ui,sans-serif';
+    g.fillText('Tiket klaim SIM - IJFF Odaiba 2026', W / 2, 88);
+    g.fillStyle = '#1a1033';
+    const x0 = Math.floor((W - side) / 2) + quiet * cell, yy = y0 + quiet * cell;
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect(x0 + k * cell, yy + r * cell, cell, cell);
+    g.fillStyle = '#d4005a'; g.font = '800 58px "Plus Jakarta Sans",system-ui,sans-serif';
+    g.fillText(id, W / 2, y0 + side + 66);
+    g.fillStyle = '#7b6687'; g.font = '600 20px "Plus Jakarta Sans",system-ui,sans-serif';
+    g.fillText('Tunjukkan QR ini beserta identitas di booth', W / 2, y0 + side + 108);
+    return c.toDataURL('image/png');
+  } catch (e) { return ''; }
+}
+
+function renderDone(r) {
+  $('form').hidden = true; $('banner').hidden = true;
+  const d = $('done'); d.hidden = false;
+  if (r.duplicate) {
+    d.innerHTML = '<h2>Nomor sudah terdaftar</h2><p>' + esc(r.message) + '</p>';
+    return;
+  }
+  const gratis = true;
+  const png = makeTicketPng(r.id);
+  d.innerHTML =
+    '<p>Pendaftaran berhasil. Simpan tiket ini.</p>' +
+    '<div class="id">' + esc(r.id) + '</div>' +
+    (png ? '<div class="qrwrap"><img src="' + png + '" alt="QR tiket ' + esc(r.id) + '">' +
+      '<a id="qrSave" class="btnlink" href="' + png + '" download="tiket-' + esc(r.id) + '.png">Simpan QR</a>' +
+      '<p class="hint">Jika tidak tersimpan otomatis, tekan lama gambar lalu pilih Simpan gambar.</p></div>' : '') +
+    '<ul>' + (gratis
+      ? '<li>Simpan QR di atas (atau screenshot halaman ini).</li><li>Datang ke ' + esc(CFG.info_booth) + '.</li><li>Tunjukkan QR atau kode tiket beserta identitas ke staf booth.</li>'
+      : '<li>Simpan QR di atas (atau screenshot halaman ini).</li><li>' + esc(CFG.info_bayar) + '</li><li>SIM diproses setelah pembayaran ¥' + Number(CFG.harga_yen).toLocaleString('id-ID') + ' dikonfirmasi.</li>') +
+    '</ul>';
+  const sv = $('qrSave');
+  if (sv) sv.addEventListener('click', () => { JPL.work('Menyimpan QR', 'Menyiapkan gambar tiket', () => JPL.sleep(600)); });
+  window.scrollTo(0, 0);
+}
+
+init();
+</script>
+</body>
+</html>
